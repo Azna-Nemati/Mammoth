@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Scam check: is this message a scam? Mammoth Blocker</title>
+<meta name="description" content="Paste a strange message and Mammoth shows the tricks in it. Then play a short game: scam or safe? Your text stays in your browser.">
+<link rel="canonical" href="https://mammothblocker.com/scam-check.html">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Mammoth Blocker">
+<meta property="og:url" content="https://mammothblocker.com/scam-check.html">
+<meta property="og:title" content="Scam check: is this message a scam? Mammoth Blocker">
+<meta property="og:description" content="Paste a strange message and Mammoth shows the tricks in it. Then play a short game: scam or safe? Your text stays in your browser.">
+<meta property="og:image" content="https://mammothblocker.com/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="A woman rides a giant green mammoth. Behind them is a quiet snowy forest, in front of them a city made of pop-up ads.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="archivo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="p-scam-check">
+
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="top">
+  <a class="brand" href="./" aria-label="Mammoth Blocker home">
+    <img src="logo-192.png" alt="" width="44" height="44">
+    <span>Mammoth Blocker</span>
+  </a>
+  <button class="menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
+  <nav id="menu" aria-label="Main">
+    <a href="features.html">Features</a>
+    <a href="scam-check.html" aria-current="page">Scam check</a>
+    <a href="what-we-block.html">What we block</a>
+    <a href="install.html">Install</a>
+    <a href="faq.html">FAQ</a>
+    <a href="about.html">About</a>
+  </nav>
+  <a class="btn red get" href="install.html" data-get>Get Mammoth</a>
+</header>
+
+<main id="main">
+
+<!-- ============ the message check ============ -->
+<section class="sc catch eve" id="catch" aria-labelledby="h-catch">
+  <picture class="sky"><source media="(max-width: 700px)" srcset="evening-m.webp"><img src="evening.webp" width="2560" height="1440" alt=""></picture>
+  <canvas class="fx" aria-hidden="true"></canvas>
+  <div class="catch-in">
+    <div class="catch-l">
+      <h1 id="h-catch">Is this a scam?</h1>
+      <p>Paste the message here before you answer it. Mammoth looks for the tricks that scammers use. Your text stays in your browser.</p>
+      <div class="letter-w" id="letterW"><form class="letter" id="letter">
+        <div class="from" aria-hidden="true"><i>?</i><span><b id="fromSay">Your message</b><small>just now</small></span></div>
+        <label class="sr" for="msg">The message to check</label>
+        <div class="msg"><div class="msg-hl" id="msgHl" aria-hidden="true"></div><textarea id="msg" rows="4" maxlength="4000" spellcheck="false" placeholder="Paste the message here"></textarea><i class="beam" id="beam"></i></div>
+        <div class="letter-do"><button class="btn green" type="submit">Check this message</button><button class="btn plain" type="button" id="mine">Clear</button></div>
+      </form></div>
+      <p class="tries">No message now? Try <button type="button" data-from="Bank help" data-try="Your account will be closed today. Verify your identity and confirm your card right now.">the closed account</button>, <button type="button" data-from="Prize office" data-try="You have won a new phone! Claim your prize within 24 hours or it goes to somebody else.">the big prize</button> or <button type="button" data-from="The bakery" data-try="Hi, this is Sam from the bakery. Your cake is ready. You can pick it up until six.">the cake</button>.</p>
+    </div>
+    <div class="mbox big" id="box2" role="group" aria-label="The Mammoth window">
+      <div class="mb-scene">
+        <i class="mb-city"></i><i class="mb-wood"></i>
+        <canvas class="mb-beast" aria-hidden="true"></canvas>
+        <div class="mb-top"><strong>Mammoth</strong><i class="mini-sw on" aria-hidden="true"></i></div>
+      </div>
+      <div class="mb-res" id="res" data-level="wait" aria-live="polite"><strong id="resSay">Waiting for your message</strong><div class="tricks" id="tricks" aria-hidden="true"></div><ul id="resList"></ul><p id="resTip">I read it here, on your computer.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ the game ============ -->
+<section class="game" id="game" aria-labelledby="h-game">
+  <div class="game-in">
+    <div class="game-l">
+      <h2 id="h-game">Scam or safe?</h2>
+      <p>Eight messages. You decide first, then Mammoth shows you the trick.</p>
+      <ol class="dots" id="gDots" aria-label="Your answers"></ol>
+      <img src="walk-1.webp" width="760" height="588" loading="lazy" alt="The green mammoth and its rider look at the message">
+    </div>
+    <div class="game-r">
+      <div class="bub" id="gBub">
+        <div class="from"><i id="gFace" aria-hidden="true">?</i><span><b id="gFrom"></b><small id="gNo"></small></span></div>
+        <p class="bub-t" id="gText"></p>
+        <svg class="cracks" viewBox="0 0 600 300" preserveAspectRatio="none" aria-hidden="true"><path d="M0 92 96 118 142 76 230 104 268 52M142 76 122 0M230 104 262 196 214 300M262 196 372 214 420 160 600 178M372 214 392 300M420 160 404 70 468 0"/></svg>
+      </div>
+      <div class="game-do" id="gDo"><button class="btn red" id="gScam" type="button">Scam</button><button class="btn green" id="gSafe" type="button">Safe</button></div>
+      <div class="game-say" id="gSay" aria-live="polite" hidden><strong id="gHead"></strong><p id="gWhy"></p><button class="btn line" id="gNext" type="button">Next message</button></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ what the extension does ============ -->
+<section class="more" aria-labelledby="h-more">
+  <div class="more-in">
+    <h2 id="h-more">In your browser it checks the whole page</h2>
+    <p class="lead">Here Mammoth only reads words. In your browser it also looks at the page itself, when you press the button.</p>
+    <dl>
+      <div><dt>A strange address</dt><dd>The address is only numbers, or it uses letters that only look like the real ones.</dd></div>
+      <div><dt>A password without a lock</dt><dd>The page asks for a password, but the connection is not safe.</dd></div>
+      <div><dt>A form that goes somewhere else</dt><dd>You think you log in here, but your password goes to another website.</dd></div>
+      <div><dt>A known scam network</dt><dd>The page tried to load something from a network that Mammoth blocks.</dd></div>
+    </dl>
+    <p class="note-s">Mammoth reads the page only when you press the button, and it sends nothing. In Chrome it can also ask the AI that lives inside your browser. This AI can add a warning, but it can never take one away.</p>
+  </div>
+</section>
+
+<section class="oops" aria-labelledby="h-oops">
+  <div class="oops-in">
+    <h2 id="h-oops">Did you already answer?</h2>
+    <ol>
+      <li><b>Stop.</b> Send no more money and no more codes, even if they push you.</li>
+      <li><b>Call your bank.</b> Use the number on the back of your card, not the number in the message.</li>
+      <li><b>Change your password.</b> Do it on every website where you use the same one.</li>
+      <li><b>Report it.</b> In the United States you can do it at <a href="https://reportfraud.ftc.gov/" rel="noopener">reportfraud.ftc.gov</a>.</li>
+    </ol>
+  </div>
+</section>
+
+<section class="end" aria-labelledby="h-end">
+  <h2 id="h-end">Keep Mammoth beside you</h2>
+  <div class="adds">
+    <b id="adds2">Add free to</b>
+    <ul aria-labelledby="adds2">
+      <li><a data-b="chrome" href="https://chromewebstore.google.com/detail/mammoth-blocker/gmgoffbjajmljpafilgnaefbpbagkpln" rel="noopener" aria-label="Add free to Chrome"><img src="chrome.svg" alt="" width="38" height="38">Chrome</a></li>
+      <li><a data-b="firefox" href="https://addons.mozilla.org/firefox/addon/mammoth-blocker/" rel="noopener" aria-label="Add free to Firefox"><img src="firefox.png" alt="" width="38" height="38">Firefox</a></li>
+      <li><a data-b="edge" href="https://chromewebstore.google.com/detail/mammoth-blocker/gmgoffbjajmljpafilgnaefbpbagkpln" rel="noopener" aria-label="Add free to Edge"><img src="edge.png" alt="" width="38" height="38">Edge</a></li>
+      <li><a data-b="brave" href="https://chromewebstore.google.com/detail/mammoth-blocker/gmgoffbjajmljpafilgnaefbpbagkpln" rel="noopener" aria-label="Add free to Brave"><img src="brave.png" alt="" width="38" height="38">Brave</a></li>
+      <li><a data-b="opera" href="https://chromewebstore.google.com/detail/mammoth-blocker/gmgoffbjajmljpafilgnaefbpbagkpln" rel="noopener" aria-label="Add free to Opera"><img src="opera.png" alt="" width="38" height="38">Opera</a></li>
+    </ul>
+    <span data-pc hidden>on your computer</span>
+  </div>
+</section>
+
+</main>
+
+<footer class="foot">
+  <div class="wrap foot-in">
+    <p>© <span data-year>2026</span> Mammoth Blocker. This website has no cookies, no trackers and nothing loaded from other companies.</p>
+    <nav aria-label="More">
+      <a href="privacy.html">Privacy</a>
+      <a href="welcome.html">After you install</a>
+      <a href="https://github.com/Azna-Nemati/mammoth-extension" rel="noopener">Source code</a>
+      <a href="https://github.com/Azna-Nemati/mammoth-extension/issues" rel="noopener">Report a problem</a>
+      <a href="https://ko-fi.com/aznamammothblocker" rel="noopener">Support on Ko-fi</a>
+    </nav>
+  </div>
+</footer>
+
+<script src="site.js"></script>
+<script src="parts.js"></script>
+<script src="scam-check.js"></script>
+</body>
+</html>

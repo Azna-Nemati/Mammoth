@@ -2,54 +2,78 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Page not found — Mammoth Blocker</title>
-<meta name="description" content="This page doesn't exist.">
-<meta name="robots" content="noindex">
-<meta name="theme-color" content="#1d5038">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Page not found: Mammoth Blocker</title>
+<meta name="description" content="This page is lost in the snow.">
+<link rel="canonical" href="https://mammothblocker.com/404.html">
+<meta name="theme-color" content="#ffffff">
 <link rel="icon" type="image/png" href="/favicon.png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700;900&family=Source+Sans+3:wght@300;400;600&display=swap">
-<link rel="stylesheet" href="/site.css">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Mammoth Blocker">
+<meta property="og:url" content="https://mammothblocker.com/404.html">
+<meta property="og:title" content="Page not found: Mammoth Blocker">
+<meta property="og:description" content="This page is lost in the snow.">
+<meta property="og:image" content="https://mammothblocker.com/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="A woman rides a giant green mammoth. Behind them is a quiet snowy forest, in front of them a city made of pop-up ads.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<meta name="robots" content="noindex">
+<link rel="stylesheet" href="/style.css">
 </head>
-<body>
+<body class="p-lost">
+
 <a class="skip" href="#main">Skip to content</a>
-<header class="site-header">
-  <div class="wrap nav">
-    <a class="brand" href="/" aria-label="Mammoth Blocker home">
-      <img src="/logo-192.png" alt="" width="44" height="44">
-      <span>Mammoth <b>Blocker</b></span>
-    </a>
-    <button class="menu-btn" id="menuBtn" aria-label="Open menu" aria-expanded="false" aria-controls="navLinks"><span></span></button>
-    <ul class="nav-links" id="navLinks">
-      <li><a href="/#features">Features</a></li>
-      <li><a href="/#blocked">What we block</a></li>
-      <li><a href="/#install">Install</a></li>
-      <li><a href="/#faq">FAQ</a></li>
-    </ul>
-    <a class="btn btn-primary" href="/#install">Get Mammoth</a>
-  </div>
+
+<header class="top">
+  <a class="brand" href="/" aria-label="Mammoth Blocker home">
+    <img src="/logo-192.png" alt="" width="44" height="44">
+    <span>Mammoth Blocker</span>
+  </a>
+  <button class="menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
+  <nav id="menu" aria-label="Main">
+    <a href="/features.html">Features</a>
+    <a href="/scam-check.html">Scam check</a>
+    <a href="/what-we-block.html">What we block</a>
+    <a href="/install.html">Install</a>
+    <a href="/faq.html">FAQ</a>
+    <a href="/about.html">About</a>
+  </nav>
+  <a class="btn red get" href="/install.html" data-get>Get Mammoth</a>
 </header>
-<main id="main" class="page">
-<div class="wrap">
-<div class="center">
-<img src="/logo-192.png" alt="" width="120" height="120" style="margin:0 auto 24px">
-<h1>Page not found</h1>
-<p class="sub">This page wandered off with the herd. Let's get you back.</p>
-<p><a class="btn btn-primary" href="/">Go to the home page</a></p>
-</div>
-</div>
+
+<main id="main">
+
+<section class="lost" id="lost" aria-labelledby="h-lost">
+  <picture><source media="(max-width: 860px)" srcset="/b-welcome-m.webp"><img src="/b-welcome.webp" width="2560" height="1120" alt="The green mammoth and its rider in a heavy snowstorm"></picture>
+  <i class="fog" aria-hidden="true"></i>
+  <canvas class="fx" id="lostFx" aria-hidden="true"></canvas>
+  <div class="lost-say">
+    <h1 id="h-lost">This page is lost in the snow</h1>
+    <p>The mammoth looked for it, but there are no footprints. Maybe the address has a small mistake.</p>
+    <p class="lost-do"><a class="btn red" href="/">Back to Home</a> <a class="btn line" href="/faq.html">Ask Mammoth</a></p>
+  </div>
+</section>
+
 </main>
-<footer class="site-footer">
-  <div class="wrap">
-    <div class="foot-bottom">
-      <span>© <span data-year>2026</span> Mammoth Blocker · <a href="/">Home</a> · <a href="/privacy.html">Privacy</a> · <a href="https://github.com/Azna-Nemati/mammoth-extension">GitHub</a> · <a href="https://ko-fi.com/aznamammothblocker">Ko-fi</a></span>
-      <span>This site uses no cookies and no trackers.</span>
-    </div>
+
+<footer class="foot">
+  <div class="wrap foot-in">
+    <p>© <span data-year>2026</span> Mammoth Blocker. This website has no cookies, no trackers and nothing loaded from other companies.</p>
+    <nav aria-label="More">
+      <a href="/privacy.html">Privacy</a>
+      <a href="/welcome.html">After you install</a>
+      <a href="https://github.com/Azna-Nemati/mammoth-extension" rel="noopener">Source code</a>
+      <a href="https://github.com/Azna-Nemati/mammoth-extension/issues" rel="noopener">Report a problem</a>
+      <a href="https://ko-fi.com/aznamammothblocker" rel="noopener">Support on Ko-fi</a>
+    </nav>
   </div>
 </footer>
+
 <script src="/site.js"></script>
+<script src="/parts.js"></script>
+<script src="/lost.js"></script>
 </body>
 </html>

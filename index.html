@@ -2,400 +2,247 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Mammoth Blocker — Free ad blocker, tracker blocker and scam checker</title>
-<meta name="description" content="Mammoth Blocker is a free browser extension that blocks ads, trackers, fingerprinting, cryptominers and scam networks, and checks pages for scam signs. Runs on your device. No account. Nothing collected.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mammoth Blocker: free ad blocker, tracker blocker and scam checker</title>
+<meta name="description" content="Mammoth Blocker is a free browser extension. It stops ads and trackers before they load and checks pages for scams. No account. Nothing collected.">
 <link rel="canonical" href="https://mammothblocker.com/">
-<meta name="theme-color" content="#1d5038">
-<link rel="icon" type="image/png" href="/favicon.png">
-<link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<link rel="manifest" href="/site.webmanifest">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Mammoth Blocker">
 <meta property="og:url" content="https://mammothblocker.com/">
-<meta property="og:title" content="Mammoth Blocker — Block ads. Stop trackers. Spot scams.">
-<meta property="og:description" content="Free ad and tracker blocker with a built-in scam check. Runs on your device. Nothing collected.">
-<meta property="og:image" content="https://mammothblocker.com/og.png">
+<meta property="og:title" content="The web, without the junk">
+<meta property="og:description" content="Mammoth Blocker is a free browser extension. It stops ads and trackers, and checks pages for scams.">
+<meta property="og:image" content="https://mammothblocker.com/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="A woman rides a giant green mammoth. Behind them is a quiet snowy forest, in front of them a city made of pop-up ads.">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Mammoth Blocker">
-<meta name="twitter:description" content="Block ads. Stop trackers. Spot scams. Free, private, on your device.">
-<meta name="twitter:image" content="https://mammothblocker.com/og.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700;900&family=Source+Sans+3:wght@300;400;600&display=swap">
-<link rel="stylesheet" href="/site.css">
+<link rel="preload" href="archivo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="walk-1.webp" as="image" media="(min-width: 701px)">
+<link rel="preload" href="walk-m-1.webp" as="image" media="(max-width: 700px)">
 <script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "SoftwareApplication",
-  "name": "Mammoth Blocker",
-  "applicationCategory": "BrowserApplication",
-  "operatingSystem": "Chrome, Edge, Brave, Opera, Firefox",
-  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
-  "url": "https://mammothblocker.com/",
-  "image": "https://mammothblocker.com/logo-512.png",
-  "description": "Free browser extension that blocks ads, trackers, fingerprinting, cryptominers and scam networks, and checks pages for scam signs, all on your device."
-}
+{ "@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Mammoth Blocker", "applicationCategory": "BrowserApplication", "operatingSystem": "Chrome, Edge, Brave, Opera, Firefox",
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }, "url": "https://mammothblocker.com/", "image": "https://mammothblocker.com/logo-512.png",
+  "description": "Free browser extension that stops ads, trackers, fingerprinting, cryptomining and scam networks, and checks pages for scams, all on your device." }
 </script>
+<link rel="stylesheet" href="style.css">
 </head>
-<body>
-
-<!-- icon set (drawn for Mammoth) -->
-<svg width="0" height="0" style="position:absolute" aria-hidden="true">
-  <defs>
-    <symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
-    <symbol id="i-x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></symbol>
-    <symbol id="i-bolt" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M13 2L4 14h7l-1 8 9-12h-7l1-8z"/></symbol>
-    <symbol id="i-shield" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 2.5l8 3v6c0 5-3.4 8.6-8 10-4.6-1.4-8-5-8-10v-6l8-3z"/><path d="M8.5 12l2.5 2.5 4.5-5" stroke-linecap="round"/></symbol>
-    <symbol id="i-eye" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/><path d="M4 20L20 4"/></symbol>
-    <symbol id="i-finger" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6.5 7.5A7 7 0 0 1 19 11v2"/><path d="M5 11a7 7 0 0 0 .7 3"/><path d="M9 11a3 3 0 0 1 6 0v2.5a9 9 0 0 1-1.3 4.6"/><path d="M12 11v3a12 12 0 0 1-2.6 7"/><path d="M8.5 16.5a13 13 0 0 1-.8 2.5"/></symbol>
-    <symbol id="i-alert" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 3L2 20.5h20L12 3z"/><path d="M12 10v4.5M12 17.5v.01" stroke-linecap="round"/></symbol>
-    <symbol id="i-chip" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="6" y="6" width="12" height="12" rx="2"/><path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4"/></symbol>
-    <symbol id="i-bell" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 16V11a6 6 0 0 1 9.5-4.9M18 11v5l2 2H6"/><path d="M10 21h4"/><path d="M3 3l18 18"/></symbol>
-    <symbol id="i-pause" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9.5"/><path d="M10 8.5v7M14 8.5v7"/></symbol>
-    <symbol id="i-list" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M9 6h11M9 12h11M9 18h11"/><path d="M4 6h.01M4 12h.01M4 18h.01" stroke-width="3"/></symbol>
-    <symbol id="i-save" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 10l5 5 5-5"/><path d="M4 17v3h16v-3"/></symbol>
-    <symbol id="i-code" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5M14 4l-4 16"/></symbol>
-    <symbol id="i-user" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/><path d="M3 3l18 18"/></symbol>
-    <symbol id="i-search" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></symbol>
-    <symbol id="i-gauge" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 18a9 9 0 1 1 16 0"/><path d="M12 14l4-5"/><circle cx="12" cy="14" r="1.2"/></symbol>
-    <symbol id="i-heart" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 20s-8-4.7-8-10.5A4.5 4.5 0 0 1 12 7a4.5 4.5 0 0 1 8 2.5C20 15.3 12 20 12 20z"/></symbol>
-    <symbol id="i-bug" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="7" y="8" width="10" height="12" rx="5"/><path d="M12 12v8M3 13h4M17 13h4M4 7l3 3M20 7l-3 3M5 20l2.5-2.5M19 20l-2.5-2.5M9 5.5l1.5 1.5M15 5.5L13.5 7"/></symbol>
-    <symbol id="i-star" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 3l2.7 5.6 6.1.8-4.4 4.3 1 6.1L12 17l-5.4 2.8 1-6.1L3.2 9.4l6.1-.8L12 3z"/></symbol>
-    <symbol id="i-up" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6 14l6-6 6 6"/></symbol>
-    <symbol id="i-plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></symbol>
-  </defs>
-</svg>
+<body class="p-index">
 
 <a class="skip" href="#main">Skip to content</a>
 
-<header class="site-header" id="top">
-  <div class="wrap nav">
-    <a class="brand" href="./" aria-label="Mammoth Blocker home">
-      <img src="/logo-192.png" alt="" width="44" height="44">
-      <span>Mammoth <b>Blocker</b></span>
-    </a>
-    <button class="menu-btn" id="menuBtn" aria-label="Open menu" aria-expanded="false" aria-controls="navLinks"><span></span></button>
-    <ul class="nav-links" id="navLinks">
-      <li><a href="#features">Features</a></li>
-      <li><a href="#scam-check">Scam check</a></li>
-      <li><a href="#blocked">What we block</a></li>
-      <li><a href="#checker">Check a site</a></li>
-      <li><a href="#install">Install</a></li>
-      <li><a href="#faq">FAQ</a></li>
-    </ul>
-    <a class="btn btn-primary" href="#install" data-install>Get Mammoth</a>
-  </div>
+<header class="top">
+  <a class="brand" href="./" aria-label="Mammoth Blocker home">
+    <img src="logo-192.png" alt="" width="44" height="44">
+    <span>Mammoth Blocker</span>
+  </a>
+  <button class="menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
+  <nav id="menu" aria-label="Main">
+    <a href="features.html">Features</a>
+    <a href="scam-check.html">Scam check</a>
+    <a href="what-we-block.html">What we block</a>
+    <a href="install.html">Install</a>
+    <a href="faq.html">FAQ</a>
+    <a href="about.html">About</a>
+  </nav>
+  <a class="btn red get" href="install.html" data-get>Get Mammoth</a>
 </header>
 
 <main id="main">
 
-<!-- ================= HERO ================= -->
-<section class="hero">
-  <div class="wrap hero-grid">
-    <div>
-      <h1>Block ads. Stop trackers. <span>Spot scams.</span></h1>
-      <p class="lead">Mammoth Blocker is a <b>free browser extension</b> that stops ads, trackers, fingerprinting and scam networks before they load — and checks any page for scam signs with one click. Everything runs on your device.</p>
-      <div class="hero-ctas">
-        <a class="btn btn-primary btn-lg" id="heroInstall" href="#install" data-install>Get Mammoth — it's free</a>
-        <a class="btn btn-ghost btn-lg" href="#features">See features</a>
-      </div>
-      <div class="hero-note">
-        <span><svg><use href="#i-check"/></svg>No account</span>
-        <span><svg><use href="#i-check"/></svg>No data collected</span>
-        <span><svg><use href="#i-check"/></svg>Open source</span>
-      </div>
-      <div class="browsers" aria-label="Works on these browsers">
-        Works on
-        <span class="pill"><img src="/chrome.svg" alt="" width="18" height="18" onerror="this.remove()">Chrome</span><span class="pill"><img src="/firefox.png" alt="" width="18" height="18" onerror="this.remove()">Firefox</span><span class="pill"><img src="/edge.png" alt="" width="18" height="18" onerror="this.remove()">Edge</span><span class="pill"><img src="/brave.png" alt="" width="18" height="18" onerror="this.remove()">Brave</span><span class="pill"><img src="/opera.png" alt="" width="18" height="18" onerror="this.remove()">Opera</span>
-      </div>
-    </div>
-
-    <div class="mock" aria-hidden="true">
-      <div class="mock-window">
-        <div class="mock-bar"><i></i><i></i><i></i><div class="mock-url">https://example-news-site.com/today</div><div class="mock-ext"><img src="/logo-192.png" alt=""><b>27</b></div></div>
-        <div class="mock-body">
-          <div>
-            <div class="mock-line h"></div>
-            <div class="mock-line"></div><div class="mock-line s"></div><div class="mock-line"></div>
-            <div class="mock-ad">Ad blocked by Mammoth</div>
-            <div class="mock-line"></div><div class="mock-line s"></div><div class="mock-line"></div><div class="mock-line s"></div>
-          </div>
-          <div class="mock-side"><div class="mock-ad">Tracker<br>blocked</div></div>
-        </div>
-      </div>
-      <div class="mock-pop">
-        <div class="t"><img src="/logo-192.png" alt="">Mammoth</div>
-        <div class="n">27</div>
-        <div class="l">Blocked on this page</div>
-        <div class="chips"><span>doubleclick.net</span><span>hotjar.com</span><span>criteo.com</span><span>taboola.com</span></div>
-        <div class="ok">✓ No scam signs found</div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ================= STATS ================= -->
-<section class="stats" aria-label="Mammoth in numbers">
-  <div class="wrap stats-grid">
-    <div><div class="n" data-total>291</div><div class="l">blocking rules built in</div></div>
-    <div><div class="n">7</div><div class="l">categories you control</div></div>
-    <div><div class="n">0</div><div class="l">bytes of your data collected</div></div>
-    <div><div class="n">$0</div><div class="l">free, forever</div></div>
-  </div>
-</section>
-
-<!-- ================= FEATURES ================= -->
-<section class="section" id="features">
-  <div class="wrap">
-    <div class="section-head">
-      <span class="kicker">Why Mammoth</span>
-      <h2>Everything you need for a cleaner, safer web</h2>
-      <p>One small extension. No settings you have to learn. Turn it on and browse.</p>
-    </div>
-    <div class="grid grid-4">
-      <article class="card"><div class="ico"><svg><use href="#i-bolt"/></svg></div><h3>Faster pages</h3><p>Ads and trackers are stopped before they download, so pages load quicker and use less data.</p></article>
-      <article class="card"><div class="ico"><svg><use href="#i-eye"/></svg></div><h3>Stop trackers</h3><p>Blocks analytics beacons, session recorders and data brokers that follow you from site to site.</p></article>
-      <article class="card"><div class="ico"><svg><use href="#i-finger"/></svg></div><h3>Anti-fingerprinting</h3><p>Stops scripts built to identify your exact device, even when you clear cookies.</p></article>
-      <article class="card"><div class="ico red"><svg><use href="#i-alert"/></svg></div><h3>Scam check <span class="tag">New</span></h3><p>One click checks the page for fake virus alerts, gift-card demands and fake login forms.</p></article>
-      <article class="card"><div class="ico red"><svg><use href="#i-shield"/></svg></div><h3>Scam networks</h3><p>Blocks pop-under and push-bait networks known for deceptive and harmful ads.</p></article>
-      <article class="card"><div class="ico"><svg><use href="#i-chip"/></svg></div><h3>No cryptomining</h3><p>Stops hidden scripts that use your computer to mine coins and drain your battery.</p></article>
-      <article class="card"><div class="ico"><svg><use href="#i-bell"/></svg></div><h3>Fewer pop-ups</h3><p>Optional: hide cookie banners and "allow notifications?" nags with one switch.</p></article>
-      <article class="card"><div class="ico"><svg><use href="#i-pause"/></svg></div><h3>Pause per site</h3><p>Need a site to work as-is? Pause Mammoth there with one click. The page reloads by itself.</p></article>
-      <article class="card"><div class="ico"><svg><use href="#i-list"/></svg></div><h3>Your own blocklist</h3><p>Add any domain you never want to load again. It's blocked everywhere, on top of the built-in lists.</p></article>
-      <article class="card"><div class="ico"><svg><use href="#i-gauge"/></svg></div><h3>See what was blocked</h3><p>The popup shows how many requests were stopped on each page, and exactly who tried.</p></article>
-      <article class="card"><div class="ico"><svg><use href="#i-save"/></svg></div><h3>Backup &amp; restore</h3><p>Export your settings to a simple file and bring them to another computer in seconds.</p></article>
-      <article class="card"><div class="ico"><svg><use href="#i-user"/></svg></div><h3>No account, ever</h3><p>No sign-up, no email, no cloud. Your settings live only in your browser.</p></article>
-    </div>
-  </div>
-</section>
-
-<!-- ================= SCAM CHECK ================= -->
-<section class="section alt" id="scam-check">
-  <div class="wrap split">
-    <div>
-      <span class="kicker">New in 2.1</span>
-      <h2>Not sure about a page? Ask Mammoth.</h2>
-      <p>Open the Mammoth popup and click <b>Check this page for scam signs</b>. In a second you get a clear answer in plain words.</p>
-      <ul class="checks">
-        <li><svg><use href="#i-check"/></svg><span>Spots fake "your computer is infected" warnings and fake support phone numbers.</span></li>
-        <li><svg><use href="#i-check"/></svg><span>Warns about gift-card payments, seed-phrase requests and "act now" pressure.</span></li>
-        <li><svg><use href="#i-check"/></svg><span>Flags unsafe login forms and look-alike site names.</span></li>
-        <li><svg><use href="#i-check"/></svg><span>In Chrome, it can also ask the browser's built-in on-device AI for a second opinion.</span></li>
-        <li><svg><use href="#i-check"/></svg><span>Only runs when you click. The page never leaves your computer.</span></li>
+<!-- ============ 1. the city of ads ============ -->
+<section class="walk" id="walk" aria-labelledby="h-walk">
+  <div class="say">
+    <h1 id="h-walk">The web, without the junk</h1>
+    <p>Mammoth Blocker is a free browser extension. It stops ads and trackers, and it checks pages for scams.</p>
+    <div class="adds">
+      <b id="adds1">Add free to</b>
+      <ul aria-labelledby="adds1">
+        <li><a data-b="chrome" href="https://chromewebstore.google.com/detail/mammoth-blocker/gmgoffbjajmljpafilgnaefbpbagkpln" rel="noopener" aria-label="Add free to Chrome"><img src="chrome.svg" alt="" width="38" height="38">Chrome</a></li>
+        <li><a data-b="firefox" href="https://addons.mozilla.org/firefox/addon/mammoth-blocker/" rel="noopener" aria-label="Add free to Firefox"><img src="firefox.png" alt="" width="38" height="38">Firefox</a></li>
+        <li><a data-b="edge" href="https://chromewebstore.google.com/detail/mammoth-blocker/gmgoffbjajmljpafilgnaefbpbagkpln" rel="noopener" aria-label="Add free to Edge"><img src="edge.png" alt="" width="38" height="38">Edge</a></li>
+        <li><a data-b="brave" href="https://chromewebstore.google.com/detail/mammoth-blocker/gmgoffbjajmljpafilgnaefbpbagkpln" rel="noopener" aria-label="Add free to Brave"><img src="brave.png" alt="" width="38" height="38">Brave</a></li>
+        <li><a data-b="opera" href="https://chromewebstore.google.com/detail/mammoth-blocker/gmgoffbjajmljpafilgnaefbpbagkpln" rel="noopener" aria-label="Add free to Opera"><img src="opera.png" alt="" width="38" height="38">Opera</a></li>
       </ul>
-      <a class="btn btn-green" href="#install" data-install>Get Mammoth</a>
+      <span data-pc hidden>on your computer</span>
     </div>
-    <div class="split-media">
-      <div class="scam-card" role="img" aria-label="Example scam check result: this looks like a scam">
-        <div class="top"><img src="/logo-192.png" alt="">Page check</div>
-        <div class="url">http://secure-pc-help-alert.example/warning</div>
-        <div class="verdict"><i></i>This looks like a scam</div>
-        <ul>
-          <li>Says your device is infected. Websites can't know that.</li>
-          <li>Pushes you to call a "support" phone number.</li>
-          <li>Uses time pressure ("act now").</li>
-        </ul>
-        <div class="foot">Checked on your device. Nothing was sent anywhere.</div>
+  </div>
+
+  <div class="stage" id="stage">
+    <picture>
+      <source media="(max-width: 700px)" srcset="city-m.webp">
+      <img class="land city" src="city.webp" alt="A snowy city where every tower is built from flashing pop-up ads" width="2560" height="1097">
+    </picture>
+    <picture>
+      <source media="(max-width: 700px)" srcset="forest-m.webp">
+      <img class="land forest" src="forest.webp" alt="" width="2560" height="1097">
+    </picture>
+
+    <div class="pops" aria-hidden="true">
+      <div class="pop" style="--l:13;--b:47;--c:#ffc21a;--r:-4deg"><i>Winner.exe<b></b></i><p>You are visitor 1,000,000. Again.</p></div>
+      <div class="pop" style="--l:30;--b:35;--c:#ff4fa0;--r:3deg"><i>Offer<b></b></i><p>One free toaster. Pay only $89 shipping.</p></div>
+      <div class="pop" style="--l:63;--b:49;--c:#19bcd0;--r:-3deg"><i>Alert<b></b></i><p>Your mouse is out of date.</p></div>
+      <div class="pop" style="--l:77;--b:33;--c:#ffc21a;--r:5deg"><i>Wait!<b></b></i><p>Leaving? We made a pop-up about that.</p></div>
+      <div class="pop" style="--l:90;--b:52;--c:#ff7a2f;--r:-5deg"><i>Survey<b></b></i><p>Rate this survey. 48 questions.</p></div>
+    </div>
+
+    <canvas class="beast" role="img" aria-label="A woman in a red coat riding a giant green mammoth. Behind them the city of ads has turned into a quiet forest."></canvas>
+    <canvas class="puffs" aria-hidden="true"></canvas>
+
+    <input class="reins" type="range" min="0" max="100" value="44" step="1" aria-label="Walk the mammoth through the city">
+    <div class="grip" aria-hidden="true"><div>
+      <svg class="arr l" viewBox="0 0 24 24"><path d="M15 4 7 12l8 8"/></svg>
+      <svg class="arr r" viewBox="0 0 24 24"><path d="m9 4 8 8-8 8"/></svg>
+    </div></div>
+    <p class="hint">Drag the mammoth left or right</p>
+  </div>
+</section>
+
+<!-- ============ 2. sunset: a page loses its ads ============ -->
+<section class="sc clean" id="clean" aria-labelledby="h-clean">
+  <picture class="sky"><source media="(max-width: 700px)" srcset="sunset-m.webp"><img src="sunset.webp" loading="lazy" width="2560" height="1440" alt=""></picture>
+  <div class="sc-say">
+    <h2 id="h-clean">Watch a page lose its ads</h2>
+    <p>Mammoth stops ads before they load, so you get the story and nothing else. Try the switch yourself.</p>
+  </div>
+
+  <div class="rig" id="rig">
+    <div class="win-shadow" aria-hidden="true"></div>
+    <div class="win" id="win" data-on="false" aria-hidden="true">
+      <svg class="cap" viewBox="0 0 1000 44" preserveAspectRatio="none"><path d="M0 44V25C14 11 38 13 62 17c30 5 46-7 84-9 44-3 60 11 104 10 40-1 62-15 112-14 52 1 74 15 122 14 40-1 58-12 104-13 48-1 70 14 118 13 42-1 60-13 104-11 40 2 56 13 92 9 34-3 62-9 98 13v21z"/></svg>
+      <div class="w-tabs"><span class="w-tab"><i class="w-load"></i>The Pinecone Post</span></div>
+      <div class="w-bar"><i class="w-nav"></i><i class="w-nav f"></i><span class="w-url">pineconepost.example/owl</span><span class="w-ext"><img src="logo-192.png" alt="" width="26" height="26"><b id="badge">0</b></span></div>
+      <div class="paper">
+        <div class="j slot j-boat" data-k="ads"><span><b>You won a boat!</b><small>Only you. And 4 million other people.</small></span><u>Get my boat</u><i class="pic" style="--c:1;--r:0" data-c="1,0"></i></div>
+        <div class="mast"><strong>The Pinecone Post</strong><span>Town</span><span>Weather</span><span>Sport</span><span>Food</span></div>
+        <div class="cols">
+          <div class="side">
+            <div class="j slot j-toast" data-k="ads"><i class="pic" style="--c:0;--r:0" data-c="0,0"></i><b>This toaster knows your name</b><u>Let it in</u></div>
+            <p class="ms-h">More stories</p>
+            <div class="more-s"><i style="--t:0" data-t="0"></i>Cabin lights are back on after the storm</div>
+            <div class="more-s"><i style="--t:1" data-t="1"></i>Clear sky tonight, so look north</div>
+            <div class="more-s"><i style="--t:2" data-t="2"></i>The lake road opens again on Friday</div>
+          </div>
+          <div class="main">
+            <h3>An owl has moved into the town clock</h3>
+            <div class="j slot j-pizza" data-k="ads"><i class="pic" style="--c:2;--r:0" data-c="2,0"></i><span><b>Your story starts after this pizza</b><small>Skip in 29 seconds. Maybe.</small></span></div>
+            <figure><img src="owl.webp" alt="" width="1280" height="720"></figure>
+            <p>It came on Monday and it has not left. The clock now runs eleven minutes late, and nobody in town wants to fix it.</p>
+          </div>
+        </div>
+        <div class="j j-watch" data-k="ads"><i class="pic" style="--c:0;--r:1" data-c="0,1"></i><span><b>This watch is free</b><small>Shipping is $4,000.</small></span><u>Yes, please</u></div>
       </div>
+      <div class="j popw j-shoes" data-k="ads"><em>Offer<s></s></em><i class="pic" style="--c:1;--r:1" data-c="1,1"></i><b>Shoes that walk without you</b></div>
+      <div class="j popw j-gnome" data-k="ads"><em>1 new message<s></s></em><i class="pic" style="--c:2;--r:1" data-c="2,1"></i><b>A gnome near you wants to chat</b></div>
+      <div class="j popw j-virus" data-k="scams"><em>Warning<s></s></em><b>Your PC has 5 viruses</b><small>They would like to talk to you.</small><u>Call them now</u></div>
+      <svg class="drift" viewBox="0 0 1000 70" preserveAspectRatio="none"><defs><linearGradient id="dg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e9dde4"/><stop offset=".45" stop-color="#d5c7d2"/><stop offset="1" stop-color="#c6b9c8" stop-opacity="0"/></linearGradient></defs><path fill="url(#dg)" d="M0 30c60-18 120-6 190-12 80-7 120-20 210-14 90 6 130 18 220 12 80-6 140-18 220-10 70 7 110 4 160 22v42H0z"/></svg>
     </div>
+
+    <!-- the new Mammoth window -->
+    <div class="mbox" id="box1" data-on="false" role="group" aria-label="The Mammoth window">
+      <div class="mb-scene">
+        <i class="mb-city"></i><i class="mb-wood"></i>
+        <canvas class="mb-beast" aria-hidden="true"></canvas>
+        <div class="mb-top"><strong>Mammoth</strong><button class="switch" id="power" type="button" role="switch" aria-checked="false" aria-label="Mammoth on the example page"></button></div>
+        <div class="mb-count"><b id="num">Off</b><span id="numSay">ads and trackers<br>can load</span></div>
+      </div>
+      <ul class="mb-kinds" id="kinds"><li><b>0</b>ads</li><li><b>0</b>trackers</li><li><b>0</b>scams</li></ul>
+      <div class="mb-site" aria-hidden="true"><i class="ok"></i><span><b>pineconepost.example</b><small id="siteSay">Not protected</small></span><i class="mini-sw"></i></div>
+      <a class="mb-go" href="#catch">Check this page for scams</a>
+    </div>
+  </div>
+
+  <canvas class="fx" id="fx1" aria-hidden="true"></canvas>
+  <svg class="cur" id="cur" viewBox="0 0 28 34" aria-hidden="true"><path d="M3 2v24l6.300-5.600 4.200 9.900 5-2.100-4.200-9.800 8.700-.7z"/></svg>
+  <button class="pause" type="button" data-pause aria-label="Pause the moving pictures"></button>
+</section>
+
+<!-- ============ 3. evening: trackers follow your steps. A still picture ============ -->
+<section class="steps" aria-labelledby="h-steps">
+  <div class="steps-say">
+    <h2 id="h-steps">Trackers follow your steps</h2>
+    <p>They note what you do on one website after another. Mammoth stops them before they load.</p>
+  </div>
+  <div class="steps-pic">
+    <picture><source media="(max-width: 1000px)" srcset="steps-m.webp" width="1000" height="1240"><img src="steps.webp" loading="lazy" width="2560" height="1440" alt="Evening in the forest. Footprints in the snow lead up to the green mammoth and its rider. Behind the mammoth the snow is clean."></picture>
+    <ul class="flags" aria-label="What trackers want to know">
+      <li class="l ml" style="--x:97.4;--y:73;--h:8.6;--mx:91;--my:59;--mh:34"><span>Which computer you use</span></li>
+      <li class="ml" style="--x:80;--y:78.9;--h:6.6;--mx:86;--my:67.5;--mh:30"><span>What you look at in shops</span></li>
+      <li class="ml" style="--x:66.3;--y:85.6;--h:14.4;--mx:79;--my:76;--mh:24"><span>How you click</span></li>
+      <li style="--x:60;--y:91;--h:7.8;--mx:56;--my:89.5;--mh:13"><span>The pages you read</span></li>
+    </ul>
   </div>
 </section>
 
-<!-- ================= HOW IT WORKS ================= -->
-<section class="section" id="how">
-  <div class="wrap">
-    <div class="section-head">
-      <span class="kicker">How it works</span>
-      <h2>Up and running in three steps</h2>
+<!-- ============ 4. night sky: a scam gets caught ============ -->
+<section class="sc catch" id="catch" aria-labelledby="h-catch">
+  <div class="aur" aria-hidden="true"><i></i><i></i><i></i></div>
+  <canvas class="fx" id="fx3" aria-hidden="true"></canvas>
+  <div class="catch-in">
+    <div class="catch-l">
+      <h2 id="h-catch">Got a strange message?</h2>
+      <p>Paste it here before you answer. Mammoth looks for the tricks that scammers use. Your text stays in your browser.</p>
+      <div class="letter-w" id="letterW"><form class="letter" id="letter">
+        <div class="from" aria-hidden="true"><i>?</i><span><b id="fromSay">Unknown number</b><small>just now</small></span></div>
+        <label class="sr" for="msg">The message to check</label>
+        <div class="msg"><div class="msg-hl" id="msgHl" aria-hidden="true"></div><textarea id="msg" rows="4" maxlength="4000" spellcheck="false" placeholder="Paste the message here"></textarea><i class="beam" id="beam"></i></div>
+        <div class="letter-do"><button class="btn green" type="submit">Check this message</button><button class="btn plain" type="button" id="mine">Clear it and paste mine</button></div>
+      </form></div>
     </div>
-    <div class="grid grid-3 steps">
-      <div class="step"><div class="num">1</div><h3>Add it to your browser</h3><p>One click from your browser's store. No account and no setup.</p></div>
-      <div class="step"><div class="num">2</div><h3>Browse like normal</h3><p>Mammoth hands your browser a list of junk sites. The browser blocks them before they load.</p></div>
-      <div class="step"><div class="num">3</div><h3>Stay in control</h3><p>See what was blocked, pause any site, check pages for scams, and change any setting.</p></div>
-    </div>
-  </div>
-</section>
-
-<!-- ================= WHAT WE BLOCK ================= -->
-<section class="section alt" id="blocked">
-  <div class="wrap">
-    <div class="section-head">
-      <span class="kicker">Open lists</span>
-      <h2>See exactly what Mammoth blocks</h2>
-      <p>No secret lists and no paid exceptions. Every domain is right here. Pick a category.</p>
-    </div>
-    <div class="tabs" role="tablist" id="catTabs" aria-label="Block categories"></div>
-    <div class="panel" role="tabpanel" id="catPanel" aria-live="polite"></div>
-  </div>
-</section>
-
-<!-- ================= DOMAIN CHECKER ================= -->
-<section class="section" id="checker">
-  <div class="wrap">
-    <div class="section-head">
-      <span class="kicker">Try it</span>
-      <h2>Does Mammoth block this site?</h2>
-      <p>Type a domain or paste a link. The check runs in this page — nothing is sent anywhere.</p>
-    </div>
-    <div class="checker">
-      <form id="checkForm" autocomplete="off">
-        <label for="checkInput" class="skip">Domain to check</label>
-        <input id="checkInput" type="text" inputmode="url" placeholder="e.g. doubleclick.net or https://…" spellcheck="false">
-        <button class="btn btn-green" type="submit"><svg><use href="#i-search"/></svg>Check</button>
-      </form>
-      <div id="checkResult" aria-live="polite"></div>
-      <p class="try">Try:
-        <button type="button" data-try="google-analytics.com">google-analytics.com</button>
-        <button type="button" data-try="ads.pubmatic.com">ads.pubmatic.com</button>
-        <button type="button" data-try="wikipedia.org">wikipedia.org</button>
-      </p>
+    <div class="mbox big" id="box2" role="group" aria-label="The Mammoth window">
+      <div class="mb-scene">
+        <i class="mb-city"></i><i class="mb-wood"></i>
+        <canvas class="mb-beast" aria-hidden="true"></canvas>
+        <div class="mb-top"><strong>Mammoth</strong><i class="mini-sw on" aria-hidden="true"></i></div>
+      </div>
+      <div class="mb-res" id="res" data-level="wait" aria-live="polite"><strong id="resSay">Waiting for a message</strong><div class="tricks" id="tricks" aria-hidden="true"></div><ul id="resList"></ul><p id="resTip">I read it here, on your computer.</p></div>
     </div>
   </div>
+  <button class="pause" type="button" data-pause aria-label="Pause the moving pictures"></button>
 </section>
 
-<!-- ================= COMPARE ================= -->
-<section class="section alt" id="compare">
-  <div class="wrap">
-    <div class="section-head">
-      <span class="kicker">The difference</span>
-      <h2>Built to be simple and honest</h2>
+<!-- ============ 5. night ============ -->
+<section class="night" aria-labelledby="h-night">
+  <picture>
+    <source media="(max-width: 700px)" srcset="night-m.webp">
+    <img src="night.webp" loading="lazy" width="2400" height="1029" alt="The green mammoth asleep in the snow under the northern lights. The woman in red reads on a laptop, an old man pours tea and a boy looks at the stars.">
+  </picture>
+  <div class="night-say">
+    <h2 id="h-night">Nobody is watching you here</h2>
+    <p>Mammoth has no account and collects nothing. It is free, and all of its code is public.</p>
+    <div class="adds">
+      <b id="adds2">Add free to</b>
+      <ul aria-labelledby="adds2">
+        <li><a data-b="chrome" href="https://chromewebstore.google.com/detail/mammoth-blocker/gmgoffbjajmljpafilgnaefbpbagkpln" rel="noopener" aria-label="Add free to Chrome"><img src="chrome.svg" alt="" width="38" height="38">Chrome</a></li>
+        <li><a data-b="firefox" href="https://addons.mozilla.org/firefox/addon/mammoth-blocker/" rel="noopener" aria-label="Add free to Firefox"><img src="firefox.png" alt="" width="38" height="38">Firefox</a></li>
+        <li><a data-b="edge" href="https://chromewebstore.google.com/detail/mammoth-blocker/gmgoffbjajmljpafilgnaefbpbagkpln" rel="noopener" aria-label="Add free to Edge"><img src="edge.png" alt="" width="38" height="38">Edge</a></li>
+        <li><a data-b="brave" href="https://chromewebstore.google.com/detail/mammoth-blocker/gmgoffbjajmljpafilgnaefbpbagkpln" rel="noopener" aria-label="Add free to Brave"><img src="brave.png" alt="" width="38" height="38">Brave</a></li>
+        <li><a data-b="opera" href="https://chromewebstore.google.com/detail/mammoth-blocker/gmgoffbjajmljpafilgnaefbpbagkpln" rel="noopener" aria-label="Add free to Opera"><img src="opera.png" alt="" width="38" height="38">Opera</a></li>
+      </ul>
+      <span data-pc hidden>on your computer</span>
     </div>
-    <div class="table-wrap">
-      <table class="compare">
-        <thead><tr><th scope="col">What you get</th><th scope="col" class="us">Mammoth Blocker</th><th scope="col">Many other blockers</th></tr></thead>
-        <tbody>
-          <tr><td>Free for everyone</td><td class="yes">Yes</td><td class="maybe">Often with paid tiers</td></tr>
-          <tr><td>Paid "acceptable ads" allowed through</td><td class="yes">Never</td><td class="maybe">Sometimes, by default</td></tr>
-          <tr><td>Account or email needed</td><td class="yes">No</td><td class="maybe">For some features</td></tr>
-          <tr><td>Collects usage data</td><td class="yes">No, none</td><td class="maybe">Varies</td></tr>
-          <tr><td>Scam check for any page</td><td class="yes">Yes, on your device</td><td class="maybe">Rarely</td></tr>
-          <tr><td>Full block lists visible to you</td><td class="yes">Yes, on this page</td><td class="maybe">Varies</td></tr>
-          <tr><td>Open source</td><td class="yes">Yes</td><td class="maybe">Varies</td></tr>
-        </tbody>
-      </table>
-    </div>
-    <p class="fine">Mammoth uses built-in lists rather than huge downloaded filter lists, so it's light and easy to understand. Some sites may still show ads that come from the site itself.</p>
-  </div>
-</section>
-
-<!-- ================= INSTALL ================= -->
-<section class="section" id="install">
-  <div class="wrap">
-    <div class="section-head">
-      <span class="kicker">Install</span>
-      <h2>Get Mammoth for your browser</h2>
-      <p id="detectNote">Pick your browser below.</p>
-    </div>
-    <div class="tabs" role="tablist" id="installTabs" aria-label="Browsers">
-      <button class="tab" role="tab" data-b="chrome" aria-selected="true"><img src="/chrome.svg" alt="" width="18" height="18" onerror="this.remove()">Chrome</button>
-      <button class="tab" role="tab" data-b="edge" aria-selected="false"><img src="/edge.png" alt="" width="18" height="18" onerror="this.remove()">Edge</button>
-      <button class="tab" role="tab" data-b="brave" aria-selected="false"><img src="/brave.png" alt="" width="18" height="18" onerror="this.remove()"><img src="/opera.png" alt="" width="18" height="18" onerror="this.remove()">Brave &amp; Opera</button>
-      <button class="tab" role="tab" data-b="firefox" aria-selected="false"><img src="/firefox.png" alt="" width="18" height="18" onerror="this.remove()">Firefox</button>
-      <button class="tab" role="tab" data-b="manual" aria-selected="false">Install by hand</button>
-    </div>
-    <div class="install-panel" role="tabpanel" id="installPanel" aria-live="polite"></div>
-  </div>
-</section>
-
-<!-- ================= FAQ ================= -->
-<section class="section alt" id="faq">
-  <div class="wrap">
-    <div class="section-head">
-      <span class="kicker">Help</span>
-      <h2>Frequently asked questions</h2>
-    </div>
-    <input class="faq-search" id="faqSearch" type="search" placeholder="Search the questions…" aria-label="Search the questions">
-    <div class="faq" id="faqList">
-      <details><summary>Is Mammoth Blocker really free?</summary><p>Yes. Every feature is free for everyone, and it will stay that way. There is no premium version. If you want to help, you can support it on Ko-fi, but nothing is locked behind it.</p></details>
-      <details><summary>Does Mammoth collect any of my data?</summary><p>No. Mammoth has no server, no account system and no analytics. Your settings and counts stay in your browser. Read the <a href="/privacy.html">privacy policy</a> for the details.</p></details>
-      <details><summary>How is Mammoth different from other ad blockers?</summary><p>Mammoth is small, simple and open. It never lets paid ads through, it shows you every domain it blocks, and it adds a scam check that runs on your device.</p></details>
-      <details><summary>Which browsers does it work on?</summary><p>Chrome, Microsoft Edge, Brave, Opera, Vivaldi and other Chrome-based browsers, plus Firefox (version 121 or newer) on desktop.</p></details>
-      <details><summary>How does the scam check work?</summary><p>When you click the button, Mammoth reads the page you're on and looks for common tricks with built-in rules. In Chrome, if your computer supports it, it also asks the browser's own on-device AI for a second opinion. The AI can add a warning but never remove one. Nothing is sent anywhere.</p></details>
-      <details><summary>A website looks broken. What do I do?</summary><p>Open the Mammoth popup and switch it off for that site. The page reloads and works like normal. You can also <a href="https://github.com/Azna-Nemati/mammoth-extension/issues">report the site</a> so we can fix it for everyone.</p></details>
-      <details><summary>Will it block ads on YouTube and social media?</summary><p>Mammoth blocks known ad and tracking networks everywhere, including social pixels. Some big sites serve ads from their own servers, and those can't always be blocked without breaking the site.</p></details>
-      <details><summary>Why is the "Annoyances" list off by default?</summary><p>It hides cookie banners and notification nags. That's great, but it can change how some pages look, so you decide. One switch in Options turns it on.</p></details>
-      <details><summary>Why does it ask for an extra permission to count?</summary><p>The popup shows what was blocked on the current page without any extra permission. A running total and a live number on the toolbar icon need one more browser permission, so that part is off until you turn it on.</p></details>
-      <details><summary>Will Mammoth slow down my computer?</summary><p>No. The browser does the blocking with its own built-in engine, and pages usually get faster because less junk downloads.</p></details>
-      <details><summary>Can I use it on my phone?</summary><p>Not yet. Mammoth is a desktop extension for now. Firefox for Android support is on the list.</p></details>
-      <details><summary>How do I remove it?</summary><p>Right-click the Mammoth icon in your toolbar and pick "Remove from Chrome" (or "Remove Extension" in Firefox). All its settings are deleted with it.</p></details>
-    </div>
-    <p class="faq-empty" id="faqEmpty" hidden>No question matches that. Try other words, or <a href="https://github.com/Azna-Nemati/mammoth-extension/issues">ask us on GitHub</a>.</p>
-  </div>
-</section>
-
-<!-- ================= SUPPORT ================= -->
-<section class="band" id="support">
-  <div class="wrap">
-    <div class="section-head">
-      <h2>Help Mammoth grow</h2>
-      <p>Mammoth is made by one person and supported by people like you.</p>
-    </div>
-    <div class="grid grid-4">
-      <div class="card"><div class="ico"><svg><use href="#i-heart"/></svg></div><h3>Support it</h3><p>Buy a coffee to keep it free for everyone.</p><a class="link" href="https://ko-fi.com/aznamammothblocker" rel="noopener">Ko-fi →</a></div>
-      <div class="card"><div class="ico"><svg><use href="#i-bug"/></svg></div><h3>Report a broken site</h3><p>Tell us where something doesn't work right.</p><a class="link" href="https://github.com/Azna-Nemati/mammoth-extension/issues" rel="noopener">Open an issue →</a></div>
-      <div class="card"><div class="ico"><svg><use href="#i-plus"/></svg></div><h3>Suggest a tracker</h3><p>Found a tracker or scam network we miss? Send it in.</p><a class="link" href="https://github.com/Azna-Nemati/mammoth-extension/issues/new?title=Suggest%20a%20domain%3A%20" rel="noopener">Suggest one →</a></div>
-      <div class="card"><div class="ico"><svg><use href="#i-code"/></svg></div><h3>Read the code</h3><p>Every line is public. Check it, star it, share it.</p><a class="link" href="https://github.com/Azna-Nemati/mammoth-extension" rel="noopener">GitHub →</a></div>
-    </div>
-  </div>
-</section>
-
-<!-- ================= FINAL CTA ================= -->
-<section class="cta">
-  <div class="wrap">
-    <img src="/logo-192.png" alt="" width="96" height="96">
-    <h2>Ready for a cleaner, safer web?</h2>
-    <p>Join the herd. Free, private and ready in one click.</p>
-    <a class="btn btn-primary btn-lg" href="#install" data-install>Get Mammoth — it's free</a>
   </div>
 </section>
 
 </main>
 
-<footer class="site-footer">
-  <div class="wrap">
-    <div class="foot-grid">
-      <div class="foot-brand">
-        <a class="brand" href="./"><img src="/logo-192.png" alt="" width="44" height="44"><span>Mammoth <b>Blocker</b></span></a>
-        <p>A free, private ad blocker, tracker blocker and scam checker. No account. Nothing collected.</p>
-      </div>
-      <div>
-        <h4>Product</h4>
-        <ul>
-          <li><a href="#features">Features</a></li>
-          <li><a href="#scam-check">Scam check</a></li>
-          <li><a href="#blocked">Block lists</a></li>
-          <li><a href="#install">Install</a></li>
-        </ul>
-      </div>
-      <div>
-        <h4>Help</h4>
-        <ul>
-          <li><a href="#faq">FAQ</a></li>
-          <li><a href="#checker">Check a site</a></li>
-          <li><a href="https://github.com/Azna-Nemati/mammoth-extension/issues">Report a problem</a></li>
-          <li><a href="/welcome.html">Getting started</a></li>
-        </ul>
-      </div>
-      <div>
-        <h4>Project</h4>
-        <ul>
-          <li><a href="https://github.com/Azna-Nemati/mammoth-extension">Source code</a></li>
-          <li><a href="https://ko-fi.com/aznamammothblocker">Support on Ko-fi</a></li>
-          <li><a href="/privacy.html">Privacy policy</a></li>
-        </ul>
-      </div>
-    </div>
-    <div class="foot-bottom">
-      <span>© <span data-year>2026</span> Mammoth Blocker. Free and open source.</span>
-      <span>This site uses no cookies and no trackers.</span>
-    </div>
+<footer class="foot">
+  <div class="wrap foot-in">
+    <p>© <span data-year>2026</span> Mammoth Blocker. This website has no cookies, no trackers and nothing loaded from other companies.</p>
+    <nav aria-label="More">
+      <a href="privacy.html">Privacy</a>
+      <a href="welcome.html">After you install</a>
+      <a href="https://github.com/Azna-Nemati/mammoth-extension" rel="noopener">Source code</a>
+      <a href="https://github.com/Azna-Nemati/mammoth-extension/issues" rel="noopener">Report a problem</a>
+      <a href="https://ko-fi.com/aznamammothblocker" rel="noopener">Support on Ko-fi</a>
+    </nav>
   </div>
 </footer>
 
-<button class="to-top" id="toTop" aria-label="Back to top"><svg><use href="#i-up"/></svg></button>
-
-<script src="/blocklist.js"></script>
-<script src="/site.js"></script>
+<script src="site.js"></script>
+<script src="parts.js"></script>
+<script src="home.js"></script>
 </body>
 </html>

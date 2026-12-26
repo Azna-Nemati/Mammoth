@@ -2,69 +2,93 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Welcome to Mammoth Blocker</title>
-<meta name="description" content="Mammoth is installed. Here's how to get the most out of it.">
+<meta name="description" content="Three small things to do after you add Mammoth Blocker to your browser.">
 <link rel="canonical" href="https://mammothblocker.com/welcome.html">
-<meta name="theme-color" content="#1d5038">
-<link rel="icon" type="image/png" href="/favicon.png">
-<link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700;900&family=Source+Sans+3:wght@300;400;600&display=swap">
-<link rel="stylesheet" href="/site.css">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Mammoth Blocker">
+<meta property="og:url" content="https://mammothblocker.com/welcome.html">
+<meta property="og:title" content="Welcome to Mammoth Blocker">
+<meta property="og:description" content="Three small things to do after you add Mammoth Blocker to your browser.">
+<meta property="og:image" content="https://mammothblocker.com/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="A woman rides a giant green mammoth. Behind them is a quiet snowy forest, in front of them a city made of pop-up ads.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="archivo.woff2" as="font" type="font/woff2" crossorigin>
+<meta name="robots" content="noindex">
+<link rel="stylesheet" href="style.css">
 </head>
-<body>
+<body class="p-welcome">
+
 <a class="skip" href="#main">Skip to content</a>
-<header class="site-header">
-  <div class="wrap nav">
-    <a class="brand" href="/" aria-label="Mammoth Blocker home">
-      <img src="/logo-192.png" alt="" width="44" height="44">
-      <span>Mammoth <b>Blocker</b></span>
-    </a>
-    <button class="menu-btn" id="menuBtn" aria-label="Open menu" aria-expanded="false" aria-controls="navLinks"><span></span></button>
-    <ul class="nav-links" id="navLinks">
-      <li><a href="/#features">Features</a></li>
-      <li><a href="/#blocked">What we block</a></li>
-      <li><a href="/#install">Install</a></li>
-      <li><a href="/#faq">FAQ</a></li>
-    </ul>
-    <a class="btn btn-primary" href="/#install">Get Mammoth</a>
-  </div>
+
+<header class="top">
+  <a class="brand" href="./" aria-label="Mammoth Blocker home">
+    <img src="logo-192.png" alt="" width="44" height="44">
+    <span>Mammoth Blocker</span>
+  </a>
+  <button class="menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
+  <nav id="menu" aria-label="Main">
+    <a href="features.html">Features</a>
+    <a href="scam-check.html">Scam check</a>
+    <a href="what-we-block.html">What we block</a>
+    <a href="install.html">Install</a>
+    <a href="faq.html">FAQ</a>
+    <a href="about.html">About</a>
+  </nav>
+  <a class="btn red get" href="install.html" data-get>Get Mammoth</a>
 </header>
-<main id="main" class="page">
-<div class="wrap">
-<div class="center">
-<img src="/logo-192.png" alt="" width="110" height="110" style="margin:0 auto 20px">
-<h1>Mammoth is on. You're protected.</h1>
-<p class="sub">Ads, trackers and scam networks are now blocked in this browser. Here's how to get the most out of it.</p>
-</div>
 
-<div class="grid grid-2" style="margin-top:12px">
-  <div class="card"><h3>1. Pin Mammoth</h3><p>Click the puzzle icon in your toolbar, then the pin next to Mammoth. Now it's always one click away.</p></div>
-  <div class="card"><h3>2. See what was blocked</h3><p>Click the Mammoth icon on any site to see how many requests were stopped and who tried.</p></div>
-  <div class="card"><h3>3. Check a page for scams</h3><p>Not sure about a site? Open the popup and click <b>Check this page for scam signs</b>.</p></div>
-  <div class="card"><h3>4. Fix a broken site</h3><p>If a site acts strange, switch Mammoth off for that site in the popup. It reloads and works as usual.</p></div>
-  <div class="card"><h3>5. Hide cookie banners</h3><p>Want fewer pop-ups? Turn on <b>Annoyances</b> in Mammoth's Options page.</p></div>
-  <div class="card"><h3>6. Keep your settings</h3><p>Moving computers? Use <b>Export settings</b> in Options, then import them on the new one.</p></div>
-</div>
+<main id="main">
 
-<div class="center" style="margin-top:48px">
-  <h2>Enjoying Mammoth?</h2>
-  <p style="color:var(--muted);margin:10px 0 22px">It's free and made by one person. A coffee or a GitHub star helps a lot.</p>
-  <p><a class="btn btn-primary" href="https://ko-fi.com/aznamammothblocker" rel="noopener">Support on Ko-fi</a>
-  &nbsp;<a class="btn btn-ghost" href="https://github.com/Azna-Nemati/mammoth-extension" rel="noopener">Star on GitHub</a></p>
-</div>
-</div>
+<section class="ban day" aria-labelledby="h-wel">
+  <picture><source media="(max-width: 860px)" srcset="b-welcome-m.webp" width="1000" height="1180"><img src="b-welcome.webp" width="2560" height="1120" alt="The green mammoth and its rider in a snowy forest in the morning"></picture>
+  <div class="ban-say">
+    <h1 id="h-wel">Welcome to the herd</h1>
+    <p>When Mammoth is in your browser, it already works. Here are three small things to do now.</p>
+  </div>
+</section>
+
+<section class="three" aria-label="Three things to do">
+  <ol>
+    <li><h2>Pin it</h2><p>Press the puzzle piece in your browser, then the pin beside Mammoth. Now the mammoth is always there. <a href="install.html">See where to click</a></p></li>
+    <li><h2>Look inside</h2><p>Open any news website and press the mammoth. The number tells you how much junk it stopped on this page. In Firefox it cannot count yet.</p></li>
+    <li><h2>Check a page</h2><p>When a page feels wrong, press the check button in the same window. You get an answer in plain words. <a href="scam-check.html">Try it here first</a></p></li>
+  </ol>
+</section>
+
+<section class="more" aria-labelledby="h-good">
+  <div class="more-in">
+    <h2 id="h-good">Good to know</h2>
+    <dl>
+      <div><dt>A website looks strange?</dt><dd>Open Mammoth and switch it off for this one website. The page opens again by itself.</dd></div>
+      <div><dt>Too many cookie pop-ups?</dt><dd>Open the settings and turn on "Annoyances". It is off at the start.</dd></div>
+      <div><dt>A new computer?</dt><dd>Save your settings in a file, and open the file on the new computer.</dd></div>
+      <div><dt>Do you like it?</dt><dd>Tell a friend, <a href="https://github.com/Azna-Nemati/mammoth-extension" rel="noopener">give it a star on GitHub</a> or <a href="https://ko-fi.com/aznamammothblocker" rel="noopener">pay for a coffee</a>.</dd></div>
+    </dl>
+  </div>
+</section>
+
 </main>
-<footer class="site-footer">
-  <div class="wrap">
-    <div class="foot-bottom">
-      <span>© <span data-year>2026</span> Mammoth Blocker · <a href="/">Home</a> · <a href="/privacy.html">Privacy</a> · <a href="https://github.com/Azna-Nemati/mammoth-extension">GitHub</a> · <a href="https://ko-fi.com/aznamammothblocker">Ko-fi</a></span>
-      <span>This site uses no cookies and no trackers.</span>
-    </div>
+
+<footer class="foot">
+  <div class="wrap foot-in">
+    <p>© <span data-year>2026</span> Mammoth Blocker. This website has no cookies, no trackers and nothing loaded from other companies.</p>
+    <nav aria-label="More">
+      <a href="privacy.html">Privacy</a>
+      <a href="welcome.html" aria-current="page">After you install</a>
+      <a href="https://github.com/Azna-Nemati/mammoth-extension" rel="noopener">Source code</a>
+      <a href="https://github.com/Azna-Nemati/mammoth-extension/issues" rel="noopener">Report a problem</a>
+      <a href="https://ko-fi.com/aznamammothblocker" rel="noopener">Support on Ko-fi</a>
+    </nav>
   </div>
 </footer>
-<script src="/site.js"></script>
+
+<script src="site.js"></script>
 </body>
 </html>
