@@ -55,6 +55,7 @@
 
     <h2>How the blocking works</h2>
     <p>Mammoth gives your browser a list of known junk addresses. It uses the blocking tool that is already in the browser (declarativeNetRequest). The browser does the blocking, and Mammoth does not read your traffic.</p>
+    <p>Most of this list comes from <a href="https://easylist.to" rel="noopener">EasyList and EasyPrivacy</a>, two public lists that many people make together. The list is inside the extension, so Mammoth never asks a server for it.</p>
 
     <h2>What stays on your device</h2>
     <ul>
@@ -66,12 +67,23 @@
     <h2>The scam check</h2>
     <p>The scam check reads the text, the title, the address and the login forms of the page you are on. It does this only when you press the button, and only for this one page. The check runs in your browser. In Chrome it can also use the AI that is built into the browser, and this AI runs on your computer. The page is never sent to Mammoth or to any server, and the result is not saved.</p>
 
+    <h2>The box and the privacy check</h2>
+    <p>When you open the box, Mammoth reads the names of the cookies of this page and the addresses that this page used. This is how it finds the tracking cookies. It keeps only the names, not what is inside the cookies.</p>
+    <p>When you press "Privacy check", Mammoth does two more things. It reads the answer about selling your data that the page itself keeps for you. And it asks this website for one public file, where a website can say that it listens to the signal "do not sell my data". The result stays in your browser and is not saved. Tracking cookies are deleted only when you press the button for it.</p>
+
+    <h2>The signal "do not sell my data"</h2>
+    <p>The signal is off at the start. When you turn it on, your browser sends one short line with every page that you open. The line says: do not sell or share my data. It is a public standard with the name <a href="https://globalprivacycontrol.org" rel="noopener">Global Privacy Control</a>. There is nothing about you in it, and every website gets the same line.</p>
+
+    <h2>The empty spaces of ads</h2>
+    <p>When an ad is gone, it often leaves an empty box on the page. With the same access as the signal, Mammoth looks at the names of the boxes and at short words like "Advertisement", and closes the empty ones. If a page asks you to turn off your blocker and also offers "Continue without disabling", Mammoth presses that for you. All of this happens in your browser. Nothing from the page is saved or sent.</p>
+
     <h2>What the permissions mean</h2>
     <dl>
       <div><dt>Block content (declarativeNetRequest)</dt><dd>Mammoth can give its lists to your browser.</dd></div>
       <div><dt>Storage</dt><dd>It saves your settings on your device.</dd></div>
       <div><dt>Alarms</dt><dd>It adds up the counter every few minutes, only if you turn the counter on.</dd></div>
-      <div><dt>Active tab and scripting</dt><dd>The window can show the website you are on, and the scam check can run when you press the button.</dd></div>
+      <div><dt>Active tab and scripting</dt><dd>The box can show the website you are on, and the two checks can run when you press a button.</dd></div>
+      <div><dt>All websites (you can say no)</dt><dd>It is off at the start, and your browser asks you first. Mammoth needs it only to send the signal "do not sell my data" and to close the empty spaces of ads. You can take it back at any time.</dd></div>
       <div><dt>Read browsing activity (you can say no)</dt><dd>It is off at the start. Mammoth needs it only to count what it stopped. You turn it on yourself in the settings.</dd></div>
     </dl>
 
